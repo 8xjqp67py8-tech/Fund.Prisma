@@ -1,0 +1,244 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Roboto',sans-serif;background:#fff;color:#202124;padding:2rem;}
+  .wrap{max-width:780px;margin:0 auto;}
+  h1{font-family:'Google Sans','Roboto',sans-serif;font-size:22px;font-weight:400;color:#202124;margin-bottom:4px;}
+  .sub{font-size:13px;color:#5F6368;margin-bottom:28px;}
+  .section-title{font-family:'Google Sans','Roboto',sans-serif;font-size:18px;font-weight:400;color:#202124;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid #E8EAED;}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 6px;font-size:12px;color:#5F6368;}
+  .chart-legend span{display:flex;align-items:center;gap:4px;}
+  .chart-legend .d{width:10px;height:10px;border-radius:2px;}
+  .cw{position:relative;width:100%;margin-bottom:28px;}
+  .yr-control{display:flex;align-items:center;gap:12px;margin:28px 0 16px;background:#F8F9FA;border-radius:8px;padding:12px 16px;}
+  .yr-control label{font-size:14px;color:#5F6368;}
+  .yr-control input[type=range]{flex:1;accent-color:#1A73E8;}
+  .yr-control span{font-size:18px;font-weight:500;color:#1A73E8;min-width:36px;text-align:right;}
+  .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px;}
+  .m{background:#F8F9FA;border-radius:8px;padding:12px 14px;}
+  .m-l{font-size:11px;color:#80868B;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.5px;}
+  .m-v{font-size:18px;font-weight:500;}
+  .flow-box{background:#F8F9FA;border-radius:8px;padding:16px 20px;margin-bottom:28px;}
+  .flow-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:8px 0 12px;}
+  .flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .fg-title{font-size:14px;font-weight:500;margin-bottom:6px;}
+  .fg-detail{font-size:12px;color:#5F6368;margin-bottom:3px;}
+  .fg-hl{font-size:13px;color:#202124;font-weight:500;border-top:1px solid #E8EAED;padding-top:6px;margin-top:6px;}
+</style>
+<div class="wrap">
+  <h1>Australian sovereign wealth fund</h1>
+  <div class="sub">How the model works — revenue sources, investment, distribution, and the tax recapture loop</div>
+
+  <svg width="100%" viewBox="0 0 700 620" style="display:block;margin:0 auto 8px;">
+    <defs>
+      <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M1 1L7 4L1 7" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <rect x="92" y="36" width="88" height="40" rx="20" fill="#E8F5E9" stroke="#34A853" stroke-width="1"/>
+    <text x="136" y="52" text-anchor="middle" fill="#1B5E20" font-size="12" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Mining</text>
+    <text x="136" y="66" text-anchor="middle" fill="#388E3C" font-size="10" font-family="Roboto,sans-serif">30%</text>
+
+    <rect x="196" y="36" width="88" height="40" rx="20" fill="#E8F5E9" stroke="#34A853" stroke-width="1"/>
+    <text x="240" y="52" text-anchor="middle" fill="#1B5E20" font-size="12" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Equities</text>
+    <text x="240" y="66" text-anchor="middle" fill="#388E3C" font-size="10" font-family="Roboto,sans-serif">0.1%</text>
+
+    <rect x="300" y="36" width="88" height="40" rx="20" fill="#E8F5E9" stroke="#34A853" stroke-width="1"/>
+    <text x="344" y="52" text-anchor="middle" fill="#1B5E20" font-size="12" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Forex</text>
+    <text x="344" y="66" text-anchor="middle" fill="#388E3C" font-size="10" font-family="Roboto,sans-serif">0.005%</text>
+
+    <rect x="404" y="36" width="100" height="40" rx="20" fill="#E8F5E9" stroke="#34A853" stroke-width="1"/>
+    <text x="454" y="52" text-anchor="middle" fill="#1B5E20" font-size="12" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Derivatives</text>
+    <text x="454" y="66" text-anchor="middle" fill="#388E3C" font-size="10" font-family="Roboto,sans-serif">0.005%</text>
+
+    <rect x="520" y="36" width="88" height="40" rx="20" fill="#E8F5E9" stroke="#34A853" stroke-width="1"/>
+    <text x="564" y="52" text-anchor="middle" fill="#1B5E20" font-size="12" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Bonds</text>
+    <text x="564" y="66" text-anchor="middle" fill="#388E3C" font-size="10" font-family="Roboto,sans-serif">0.01%</text>
+
+    <line x1="136" y1="76" x2="136" y2="96" stroke="#34A853" stroke-width="2.5"/>
+    <line x1="240" y1="76" x2="240" y2="96" stroke="#34A853" stroke-width="2.5"/>
+    <line x1="344" y1="76" x2="344" y2="96" stroke="#34A853" stroke-width="2.5"/>
+    <line x1="454" y1="76" x2="454" y2="96" stroke="#34A853" stroke-width="2.5"/>
+    <line x1="564" y1="76" x2="564" y2="96" stroke="#34A853" stroke-width="2.5"/>
+
+    <rect x="136" y="94" width="428" height="5" rx="2.5" fill="#34A853" opacity="0.15"/>
+
+    <line x1="350" y1="99" x2="350" y2="132" stroke="#34A853" stroke-width="3"/>
+    <rect x="374" y="106" width="90" height="20" rx="10" fill="#E8F5E9" stroke="#34A853" stroke-width="0.5"/>
+    <text x="419" y="120" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="500" font-family="Google Sans,Roboto,sans-serif">$21.3B/yr</text>
+
+    <rect x="220" y="132" width="260" height="58" rx="12" fill="#E3F2FD" stroke="#4285F4" stroke-width="1"/>
+    <text x="350" y="156" text-anchor="middle" fill="#0D47A1" font-size="14" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Sovereign wealth fund</text>
+    <text x="350" y="174" text-anchor="middle" fill="#1565C0" font-size="11" font-family="Roboto,sans-serif">Invested globally · grows at ~9%/yr</text>
+
+    <line x1="350" y1="190" x2="350" y2="216" stroke="#4285F4" stroke-width="3"/>
+    <rect x="332" y="198" width="36" height="18" rx="9" fill="#fff" stroke="#DADCE0" stroke-width="1"/>
+    <text x="350" y="211" text-anchor="middle" fill="#5F6368" font-size="10" font-weight="500" font-family="Roboto,sans-serif">6.5%</text>
+
+    <path d="M350 216 C350 240, 182 240, 182 262" fill="none" stroke="#4285F4" stroke-width="3"/>
+    <path d="M350 216 C350 240, 518 240, 518 262" fill="none" stroke="#A142F4" stroke-width="2.5"/>
+
+    <rect x="220" y="232" width="36" height="16" rx="8" fill="#E3F2FD" stroke="#4285F4" stroke-width="0.5"/>
+    <text x="238" y="244" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="500" font-family="Roboto,sans-serif">65%</text>
+    <rect x="464" y="232" width="36" height="16" rx="8" fill="#F3E5F5" stroke="#A142F4" stroke-width="0.5"/>
+    <text x="482" y="244" text-anchor="middle" fill="#6A1B9A" font-size="10" font-weight="500" font-family="Roboto,sans-serif">35%</text>
+
+    <rect x="112" y="262" width="140" height="48" rx="10" fill="#E8F5E9" stroke="#34A853" stroke-width="1"/>
+    <text x="182" y="282" text-anchor="middle" fill="#1B5E20" font-size="13" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Citizens</text>
+    <text x="182" y="298" text-anchor="middle" fill="#388E3C" font-size="11" font-family="Roboto,sans-serif">Direct dividend</text>
+
+    <rect x="448" y="262" width="140" height="48" rx="10" fill="#F3E5F5" stroke="#A142F4" stroke-width="1"/>
+    <text x="518" y="282" text-anchor="middle" fill="#6A1B9A" font-size="13" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Government</text>
+    <text x="518" y="298" text-anchor="middle" fill="#7B1FA2" font-size="11" font-family="Roboto,sans-serif">Services</text>
+
+    <path d="M182 310 C182 330, 350 330, 350 346" fill="none" stroke="#34A853" stroke-width="2.5"/>
+
+    <rect x="194" y="346" width="312" height="44" rx="10" fill="#FFF3E0" stroke="#F9AB00" stroke-width="1"/>
+    <text x="350" y="364" text-anchor="middle" fill="#E65100" font-size="13" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Australian economy</text>
+    <text x="350" y="380" text-anchor="middle" fill="#EF6C00" font-size="11" font-family="Roboto,sans-serif">$1 circulates ~1.75x over 6–12 months</text>
+
+    <line x1="350" y1="390" x2="350" y2="422" stroke="#F9AB00" stroke-width="2.5"/>
+    <rect x="322" y="398" width="56" height="16" rx="8" fill="#FFF3E0" stroke="#F9AB00" stroke-width="0.5"/>
+    <text x="350" y="410" text-anchor="middle" fill="#E65100" font-size="10" font-weight="500" font-family="Roboto,sans-serif">22% tax</text>
+
+    <rect x="194" y="422" width="312" height="44" rx="10" fill="#FFF8E1" stroke="#F9AB00" stroke-width="1"/>
+    <text x="350" y="440" text-anchor="middle" fill="#E65100" font-size="13" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Tax recapture</text>
+    <text x="350" y="456" text-anchor="middle" fill="#EF6C00" font-size="11" font-family="Roboto,sans-serif">$0.385 returned per $1 spent</text>
+
+    <path d="M214 466 C214 496, 56 496, 56 466 L56 286 C56 264, 80 264, 112 264" fill="none" stroke="#34A853" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="28" y="370" width="56" height="28" rx="14" fill="#E8F5E9" stroke="#34A853" stroke-width="0.5"/>
+    <text x="56" y="381" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="500" font-family="Roboto,sans-serif">90%</text>
+    <text x="56" y="393" text-anchor="middle" fill="#388E3C" font-size="9" font-family="Roboto,sans-serif">recycled</text>
+
+    <path d="M486 466 C486 496, 644 496, 644 466 L644 286 C644 264, 620 264, 588 264" fill="none" stroke="#A142F4" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="616" y="370" width="56" height="28" rx="14" fill="#F3E5F5" stroke="#A142F4" stroke-width="0.5"/>
+    <text x="644" y="381" text-anchor="middle" fill="#6A1B9A" font-size="10" font-weight="500" font-family="Roboto,sans-serif">10%</text>
+    <text x="644" y="393" text-anchor="middle" fill="#7B1FA2" font-size="9" font-family="Roboto,sans-serif">retained</text>
+
+    <rect x="194" y="530" width="312" height="56" rx="10" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+    <text x="350" y="548" text-anchor="middle" fill="#5F6368" font-size="11" font-weight="500" font-family="Google Sans,Roboto,sans-serif">Per $1 spent: $1.00 → $0.43 → $0.18 → $0.08 → ...</text>
+    <text x="350" y="568" text-anchor="middle" fill="#80868B" font-size="10" font-family="Roboto,sans-serif">Total activity: $1.75 · Total tax: $0.385 · ~85% within 12 months</text>
+
+    <path d="M350 530 L350 510" fill="none" stroke="#DADCE0" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M506 544 L554 544 Q570 544 570 524 L570 394 Q570 380 554 380 L506 380" fill="none" stroke="#DADCE0" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+    <text x="584" y="468" text-anchor="start" fill="#BDBDBD" font-size="9" font-family="Roboto,sans-serif" transform="rotate(90,584,468)">loop repeats</text>
+  </svg>
+
+  <div class="yr-control">
+    <label>Year</label>
+    <input type="range" min="1" max="40" value="20" id="yr" step="1" />
+    <span id="yrV">20</span>
+  </div>
+  <div class="metrics" id="mt"></div>
+  <div id="fb" class="flow-box"></div>
+
+  <div class="section-title">Per person monthly income</div>
+  <div class="chart-legend">
+    <span><span class="d" style="background:#4285F4;"></span>Fund dividend</span>
+    <span><span class="d" style="background:#F9AB00;"></span>Recapture bonus</span>
+  </div>
+  <div class="cw" style="height:280px;"><canvas id="c1"></canvas></div>
+
+  <div class="section-title">All income flows</div>
+  <div class="chart-legend">
+    <span><span class="d" style="background:#4285F4;"></span>Citizens: fund</span>
+    <span><span class="d" style="background:#F9AB00;"></span>Citizens: recapture</span>
+    <span><span class="d" style="background:#A142F4;"></span>Govt: fund</span>
+    <span><span class="d" style="background:#CE93D8;"></span>Govt: recapture</span>
+  </div>
+  <div class="cw" style="height:300px;"><canvas id="c2"></canvas></div>
+
+  <div class="section-title">Fund value and cumulative distributions</div>
+  <div class="chart-legend">
+    <span><span class="d" style="background:#34A853;"></span>Fund value</span>
+    <span><span class="d" style="background:#4285F4;"></span>Cumulative to citizens</span>
+    <span><span class="d" style="background:#A142F4;"></span>Cumulative to government</span>
+  </div>
+  <div class="cw" style="height:300px;"><canvas id="c3"></canvas></div>
+
+  <div class="section-title">Government revenue vs contribution</div>
+  <div class="chart-legend">
+    <span><span class="d" style="background:#A142F4;"></span>Government total revenue</span>
+    <span><span class="d" style="background:#F9AB00;"></span>Annual contribution ($21.3B)</span>
+  </div>
+  <div class="cw" style="height:260px;"><canvas id="c4"></canvas></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const POP=6e6,RATE=0.09,CONTRIB=21.27,MULT=1.75,TXRT=0.22,YRS=40;
+const DRAW=0.065,SPLIT=0.65,RECYCLE=0.90,DOM=0.55;
+function simAll(){
+  const r=[];let f=0,cc=0,cg=0;
+  for(let y=1;y<=YRS;y++){
+    let g=(f+CONTRIB)*(1+RATE),dr=g*DRAW;f=g-dr;
+    let cd=dr*SPLIT,gd=dr*(1-SPLIT),da=f*DOM*0.18;
+    let a1=(cd+da)*MULT,t1=a1*TXRT,b1=t1*RECYCLE,g1=t1*(1-RECYCLE);
+    let a2=b1*MULT,t2=a2*TXRT,b2=t2*RECYCLE,g2=t2*(1-RECYCLE);
+    let a3=b2*MULT,t3=a3*TXRT,g3=t3*(1-RECYCLE);
+    let tcr=b1+b2,tgr=g1+g2+g3,tc=cd+tcr,tg=gd+tgr,tt=t1+t2+t3;
+    cc+=tc;cg+=tg;
+    let pp=Math.round(tc*1e9/POP),ppd=Math.round(cd*1e9/POP),ppb=Math.round(tcr*1e9/POP);
+    r.push({year:y,fund:f,citDraw:cd,govDraw:gd,totalCitRecap:tcr,totalGovRecap:tgr,totalCit:tc,totalGov:tg,totalTax:tt,
+      pp,ppd,ppb,fam4:pp*4,monthly:Math.round(pp/12),md:Math.round(ppd/12),mb:Math.round(ppb/12),weekly:Math.round(pp/52),cumCit:cc,cumGov:cg});
+  }return r;
+}
+const D=simAll(),labels=D.map(d=>'Y'+d.year);
+function fmt(v){return Math.abs(v)>=1000?'$'+(v/1000).toFixed(1)+'T':'$'+Math.round(v)+'B';}
+function fmtP(v){return '$'+Math.round(v).toLocaleString();}
+function fmtB(v){return '$'+v.toFixed(1)+'B';}
+const gc='rgba(0,0,0,0.06)',tc='#5F6368';
+const mt=document.getElementById('mt'),fb=document.getElementById('fb');
+function upd(yr){
+  const d=D[yr-1];document.getElementById('yrV').textContent=yr;
+  mt.innerHTML=[
+    {l:'Per person',v:'$'+d.monthly.toLocaleString()+'/mo',c:'#1A73E8'},
+    {l:'Recapture bonus',v:fmtB(d.totalCitRecap)+'/yr',c:'#F9AB00'},
+    {l:'Family of 4',v:'$'+Math.round(d.fam4/12).toLocaleString()+'/mo',c:'#4285F4'},
+    {l:'Fund value',v:fmt(d.fund),c:'#34A853'},
+    {l:'Govt revenue',v:fmtB(d.totalGov)+'/yr',c:'#A142F4'}
+  ].map(m=>`<div class="m"><div class="m-l">${m.l}</div><div class="m-v" style="color:${m.c};">${m.v}</div></div>`).join('');
+  let cp=Math.round(d.totalCit/(d.totalCit+d.totalGov)*100);
+  fb.innerHTML=`<div style="font-size:14px;font-weight:500;margin-bottom:6px;">Year ${yr} distribution</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#5F6368;margin-bottom:4px;">
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#4285F4;"></span>Citizens: fund draw</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#F9AB00;"></span>Citizens: recapture bonus</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#A142F4;"></span>Govt: fund draw</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#CE93D8;"></span>Govt: recapture</span>
+    </div>
+    <div class="flow-bar"><div style="flex:${d.citDraw};background:#4285F4;"></div><div style="flex:${d.totalCitRecap};background:#F9AB00;"></div><div style="flex:${d.govDraw};background:#A142F4;"></div><div style="flex:${d.totalGovRecap};background:#CE93D8;"></div></div>
+    <div class="flow-grid"><div><div class="fg-title" style="color:#1A73E8;">Citizens (${cp}%) — ${fmtB(d.totalCit)}/yr</div><div class="fg-detail">Fund draw (65%): ${fmtB(d.citDraw)}</div><div class="fg-detail" style="color:#B06D00;">Recapture bonus (90%): <strong>${fmtB(d.totalCitRecap)}</strong></div><div class="fg-hl">Per person: <span style="color:#1A73E8;">$${d.monthly.toLocaleString()}/mo</span> · $${d.weekly.toLocaleString()}/wk</div></div>
+    <div><div class="fg-title" style="color:#A142F4;">Government (${100-cp}%) — ${fmtB(d.totalGov)}/yr</div><div class="fg-detail">Fund draw (35%): ${fmtB(d.govDraw)}</div><div class="fg-detail">Recapture retained (10%): ${fmtB(d.totalGovRecap)}</div><div class="fg-hl">Return on contribution: <span style="color:#A142F4;">${(d.totalGov/CONTRIB).toFixed(1)}x</span></div></div></div>`;
+}
+upd(20);
+document.getElementById('yr').addEventListener('input',function(){upd(parseInt(this.value));});
+const tf=v=>Math.abs(v)>=1000?'$'+(v/1000).toFixed(0)+'T':'$'+Math.round(v)+'B';
+new Chart(document.getElementById('c1'),{type:'bar',data:{labels,datasets:[
+  {label:'Fund dividend',data:D.map(d=>d.md),backgroundColor:'#4285F4',borderRadius:0},
+  {label:'Recapture bonus',data:D.map(d=>d.mb),backgroundColor:'#F9AB00',borderRadius:{topLeft:3,topRight:3}}
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  scales:{x:{stacked:true,grid:{display:false},ticks:{color:tc,font:{size:11},maxRotation:0,autoSkip:true,maxTicksLimit:20}},y:{stacked:true,grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>'$'+Math.round(v).toLocaleString()}}},
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': $'+Math.round(ctx.parsed.y).toLocaleString()+'/mo',afterBody:i=>{const d=D[i[0].dataIndex];return 'Total: $'+d.monthly.toLocaleString()+'/mo\nFamily of 4: $'+Math.round(d.fam4/12).toLocaleString()+'/mo';}}}}}});
+new Chart(document.getElementById('c2'),{type:'bar',data:{labels,datasets:[
+  {label:'Citizens: fund',data:D.map(d=>d.citDraw),backgroundColor:'#4285F4',borderRadius:0},
+  {label:'Citizens: recapture',data:D.map(d=>d.totalCitRecap),backgroundColor:'#F9AB00',borderRadius:0},
+  {label:'Govt: fund',data:D.map(d=>d.govDraw),backgroundColor:'#A142F4',borderRadius:0},
+  {label:'Govt: recapture',data:D.map(d=>d.totalGovRecap),backgroundColor:'#CE93D8',borderRadius:{topLeft:3,topRight:3}}
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  scales:{x:{stacked:true,grid:{display:false},ticks:{color:tc,font:{size:11},maxRotation:0,autoSkip:true,maxTicksLimit:20}},y:{stacked:true,grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>'$'+Math.round(v)+'B'}}},
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': $'+ctx.parsed.y.toFixed(1)+'B',afterBody:i=>{const d=D[i[0].dataIndex];return '\nTotal citizens: $'+d.totalCit.toFixed(1)+'B\nTotal govt: $'+d.totalGov.toFixed(1)+'B';}}}}}});
+new Chart(document.getElementById('c3'),{type:'line',data:{labels,datasets:[
+  {label:'Fund value',data:D.map(d=>d.fund),borderColor:'#34A853',backgroundColor:'rgba(52,168,83,0.06)',borderWidth:2.5,pointRadius:1.5,fill:true,tension:0.3},
+  {label:'Cumulative citizens',data:D.map(d=>d.cumCit),borderColor:'#4285F4',backgroundColor:'transparent',borderWidth:2,pointRadius:1.5,fill:false,tension:0.3},
+  {label:'Cumulative govt',data:D.map(d=>d.cumGov),borderColor:'#A142F4',backgroundColor:'transparent',borderWidth:2,pointRadius:1.5,fill:false,tension:0.3}
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed.y;return ctx.dataset.label+': '+(Math.abs(v)>=1000?'$'+(v/1000).toFixed(2)+'T':'$'+Math.round(v)+'B');}}}},
+  scales:{x:{grid:{display:false},ticks:{color:tc,font:{size:11},maxRotation:0,autoSkip:true,maxTicksLimit:20}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:tf}}}}});
+new Chart(document.getElementById('c4'),{type:'line',data:{labels,datasets:[
+  {label:'Govt total revenue',data:D.map(d=>d.totalGov),borderColor:'#A142F4',backgroundColor:'rgba(161,66,244,0.06)',borderWidth:2.5,pointRadius:1.5,fill:true,tension:0.3},
+  {label:'Annual contribution',data:D.map(()=>CONTRIB),borderColor:'#F9AB00',borderWidth:2,borderDash:[8,4],pointRadius:0,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': $'+Math.round(ctx.parsed.y)+'B'}}},
+  scales:{x:{grid:{display:false},ticks:{color:tc,font:{size:11},maxRotation:0,autoSkip:true,maxTicksLimit:20}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>'$'+Math.round(v)+'B'}}}}});
+</script>
